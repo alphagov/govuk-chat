@@ -61,7 +61,7 @@ module GovukChat
       answer_timeout_in_seconds: 120,
       max_question_age_days: 90,
       max_question_count: 500,
-      api_questions_per_page: 50,
+      api_questions_per_page: ENV.fetch("API_QUESTIONS_PER_PAGE", 50).to_i,
     )
 
     config.answer_statuses = Hashie::Mash.new(YAML.load_file("#{__dir__}/answer_statuses.yml"))
