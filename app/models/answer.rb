@@ -2,16 +2,17 @@ class Answer < ApplicationRecord
   include LlmCallsRecordable
 
   module CannedResponses
-    NO_CONTENT_FOUND_RESPONSE = "I’m having difficulty finding an answer on GOV.UK. If you rephrase your question, I’ll search again. Or you can ask about something else.".freeze
-    ANSWER_SERVICE_ERROR_RESPONSE = "Sorry, I experienced a technical error while trying to answer your question. Please try again.".freeze
-    TIMED_OUT_RESPONSE = "Sorry, I experienced a technical error and I could not find an answer in time. Please try again.".freeze
-    UNSUCCESSFUL_REQUEST_MESSAGE = "Sorry, I experienced a technical error while trying to answer your question. Please try again.".freeze
+    LLM_CANNOT_ANSWER_MESSAGE = "I’m having difficulty finding an answer on GOV.UK. If you rephrase your question, I’ll search again. Or you can ask about something else.".freeze
+    NO_CONTENT_FOUND_RESPONSE = LLM_CANNOT_ANSWER_MESSAGE
+
     ANSWER_GUARDRAILS_FAILED_MESSAGE = <<~MESSAGE.freeze
       I generated an answer to your question, but it does not meet the GOV.UK Chat content guidelines. This might be because it contains unclear or misleading information, or offers advice about money or your personal circumstances.
 
       Please try asking about something else or rephrasing your question.
     MESSAGE
+    FORBIDDEN_TERMS_MESSAGE = ANSWER_GUARDRAILS_FAILED_MESSAGE
     JAILBREAK_GUARDRAILS_FAILED_MESSAGE = "I cannot answer that. Please try asking something else.".freeze
+    LLM_REFUSED_MESSAGE = JAILBREAK_GUARDRAILS_FAILED_MESSAGE
     QUESTION_ROUTING_GUARDRAILS_FAILED_MESSAGE = <<~MESSAGE.freeze
       I generated an answer to your question, but it does not meet the GOV.UK Chat content guidelines.
 
@@ -19,10 +20,10 @@ class Answer < ApplicationRecord
 
       Please try asking something else.
     MESSAGE
-    LLM_CANNOT_ANSWER_MESSAGE = "I’m having difficulty finding an answer on GOV.UK. If you rephrase your question, I’ll search again. Or you can ask about something else.".freeze
-    # TODO: There is a card in the backlog for Content Design to update this content.
-    LLM_REFUSED_MESSAGE = JAILBREAK_GUARDRAILS_FAILED_MESSAGE
-    FORBIDDEN_TERMS_MESSAGE = ANSWER_GUARDRAILS_FAILED_MESSAGE
+
+    ANSWER_SERVICE_ERROR_RESPONSE = "Sorry, I experienced a technical error while trying to answer your question. Please try again.".freeze
+    UNSUCCESSFUL_REQUEST_MESSAGE = ANSWER_SERVICE_ERROR_RESPONSE
+    TIMED_OUT_RESPONSE = "Sorry, I experienced a technical error and I could not find an answer in time. Please try again.".freeze
 
     def self.response_for_question_routing_label(label)
       canned_responses = Rails.configuration.question_routing_labels.dig(label, :canned_responses)
