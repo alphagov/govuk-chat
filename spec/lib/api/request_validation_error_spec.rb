@@ -6,7 +6,7 @@ RSpec.describe Api::RequestValidationError do
       generic_error_blueprint = GenericErrorBlueprint.render(message: error_message)
 
       error = described_class.new(400, :bad_request, error_message, request)
-      expect(error.render).to eq([400, { "Content-Type" => "application/json" }, [generic_error_blueprint]])
+      expect(error.render).to eq([400, { "content-type" => "application/json" }, [generic_error_blueprint]])
     end
   end
 end
