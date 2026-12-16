@@ -14,7 +14,8 @@ COPY Gemfile* .ruby-version ./
 
 RUN --mount=type=bind,target=. \
   --mount=type=secret,id=BUNDLE_GITHUB__COM,env=BUNDLE_GITHUB__COM \
-  BUNDLE_FROZEN=true bundle install
+  BUNDLE_FROZEN=true bundle install && \
+  rm -rf "$BUNDLE_PATH"/ruby/*/cache/bundler/git
 
 COPY --link . .
 RUN bootsnap precompile --gemfile .
